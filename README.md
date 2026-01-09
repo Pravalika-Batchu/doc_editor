@@ -50,4 +50,4 @@ No backend (client-only); assumes short sessions.
 
 AI (Grok) assisted boilerplate/debug (e.g., TS guards, "unknown node type" fixed via flatMap/filter). I owned logic (DOM measure, reflow), tested edges (paste formatted list → correct heights). Explored LegalBridge demo (login: legalbridge-demo@legalbridge.ai / LegalBridgedemo1234#)—pagination fits Drafting for multi-page petitions.
 
-Questions? pravalika@example.com
+Questions? pravalikabatchu14@gmail.com
