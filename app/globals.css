@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.ProseMirror {
+  @apply text-base leading-relaxed;
+  font-family: var(--font-serif);
+  font-size: 12pt;
+  line-height: 1.15;
+  max-width: 816px;
+  /* 8.5in */
+  margin: 0 auto;
+  padding: 72px;
+  /* 1in margins */
+  box-sizing: border-box;
+  outline: none;
+  min-height: 200px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply float-left;
+  height: 0;
+  pointer-events: none;
+  color: #adb5bd;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  @apply font-bold;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5em;
+}
+
+.page-break {
+  @apply my-4 border-t border-gray-300;
+  height: 1px;
+  margin-top: 72px !important;
+  margin-bottom: 72px !important;
+}
+
+@media print {
+  .ProseMirror {
+    width: 8.5in;
+    max-width: 8.5in;
+    padding: 1in !important;
+    border: none;
+    box-shadow: none;
+    page-break-after: avoid;
+  }
+
+  .page-break {
+    page-break-before: always;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border-top: none;
+    height: 0;
+  }
+
+  .ProseMirror>* {
+    page-break-inside: avoid;
+  }
+}
+
+.measure-div {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 672px;
+  padding: 0 !important;
+  font-family: var(--font-serif);
+  font-size: 12pt;
+  line-height: 1.15;
+  box-sizing: border-box;
+}
+
+.page-number {
+  @apply text-center text-sm text-gray-500 mt-4 mb-4;
+  font-family: var(--font-serif);
+  font-size: 10pt;
+}
+
+/* Print: Footer positioning */
+@media print {
+  .page-number {
+    position: running(footer);
+    width: 8.5in;
+    text-align: center;
+    margin-top: 0.5in;
+  }
+
+  @page {
+    @bottom-center {
+      content: element(footer);
+    }
+  }
+}
