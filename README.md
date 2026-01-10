@@ -66,6 +66,7 @@ https://doc-editor-smoky.vercel.app/
 
 ### 1️⃣ Clone the repository
   git clone https://github.com/Pravalika-Batchu/doc_editor.git 
+  
   cd doc_editor   
 
 ### 2️⃣ Install dependencies
