@@ -1,7 +1,5 @@
 import { Node } from '@tiptap/core';
-import type { CommandProps, Commands } from '@tiptap/core';  // Typed CommandProps
-
-// Augment Commands interface to declare our custom command (fixes "does not exist" error)
+import type { CommandProps, Commands } from '@tiptap/core';
 declare module '@tiptap/core' {
     interface Commands<ReturnType> {
         pageBreak: {

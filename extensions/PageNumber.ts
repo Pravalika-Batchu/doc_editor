@@ -1,7 +1,6 @@
 import { Node } from '@tiptap/core';
 import type { CommandProps, Commands } from '@tiptap/core';
 
-// Augment for custom command
 declare module '@tiptap/core' {
     interface Commands<ReturnType> {
         pageNumber: {
@@ -17,7 +16,6 @@ export const PageNumber = Node.create({
     selectable: false,
     atom: true,
 
-    // Fixed: Define attrs for page num
     addAttributes() {
         return {
             page: {
