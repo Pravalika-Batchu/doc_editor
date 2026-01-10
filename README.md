@@ -7,14 +7,14 @@ The editor follows **US Letter (8.5 × 11 inches)** formatting standards commonl
 
 ## 🌐 Live Demo
 
-👉 **Deployed Application:**  
+ **Deployed Application:**  
 https://doc-editor-smoky.vercel.app/
 
 ---
 
-## ✨ Features
+## Features
 
-### 📝 Editor
+### Editor
 - Markdown-style editing
 - Supports:
   - Headings (H1, H2, H3)
@@ -25,24 +25,24 @@ https://doc-editor-smoky.vercel.app/
 - Undo / Redo
 - Clear document option
 
-### 📄 Pagination
+### Pagination
 - Real-time page calculation
 - Automatic page breaks
 - Displays **Page X of Y**
 - Toggle page-break visibility
 
-### 👀 Preview
+### Preview
 - Side-by-side **Editor + Preview**
 - Preview matches printed/PDF layout
 - Scroll synchronization
 
-### 🖨 Print & Export
+### Print & Export
 - Print-ready (US Letter format)
 - PDF export using **jsPDF**
 - Consistent margins & typography
 - Page numbers included in print & PDF
 
-### 🎨 UI / UX
+### UI / UX
 - Light & Dark mode
 - Clean, distraction-free layout
 - Responsive design
@@ -50,7 +50,7 @@ https://doc-editor-smoky.vercel.app/
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - **Framework:** Next.js (App Router)
 - **Language:** TypeScript
@@ -61,9 +61,28 @@ https://doc-editor-smoky.vercel.app/
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+ Getting Started (Local Setup)
+--------------------------------
 
 ### 1️⃣ Clone the repository
-```bash
-git clone https://github.com/Pravalika-Batchu/doc_editor.git
-cd doc_editor
+  git clone https://github.com/Pravalika-Batchu/doc_editor.git 
+  cd doc_editor   
+
+### 2️⃣ Install dependencies
+ npm install   
+
+### 3️⃣ Run the development server
+   npm run dev   
+
+Open in browser:
+http://localhost:3000   
+
+ Build for Production
+-----------------------
+npm run dev
+
+
+Author
+---------
+
+**Pravalika Batchu**GitHub: [https://github.com/Pravalika-Batchu](https://github.com/Pravalika-Batchu)
