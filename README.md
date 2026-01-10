@@ -3,10 +3,10 @@
 
 A web-based **Legal Document Editor** built using **Next.js (App Router)** that supports real-time editing, formatting, pagination, preview, printing, and PDF export.The editor follows **US Letter (8.5 × 11 inches)** formatting standards commonly required for **legal and USCIS-style documents**.
 
-✨ Features
+Features
 ----------
 
-### 📝 Editor
+### Editor
 
 *   Markdown-style editing
     
@@ -27,7 +27,7 @@ A web-based **Legal Document Editor** built using **Next.js (App Router)** that 
 *   Clear document option
     
 
-### 📄 Pagination
+### Pagination
 
 *   Real-time page calculation
     
@@ -38,7 +38,7 @@ A web-based **Legal Document Editor** built using **Next.js (App Router)** that 
 *   Toggle page-break visibility
     
 
-### 👀 Preview
+### Preview
 
 *   Side-by-side **Editor + Preview**
     
@@ -47,7 +47,7 @@ A web-based **Legal Document Editor** built using **Next.js (App Router)** that 
 *   Scroll synchronization
     
 
-### 🖨 Print & Export
+### Print & Export
 
 *   Print-ready (US Letter)
     
@@ -58,7 +58,7 @@ A web-based **Legal Document Editor** built using **Next.js (App Router)** that 
 *   Page numbers included in print & PDF
     
 
-### 🌗 UI / UX
+### UI / UX
 
 *   Light & Dark mode
     
@@ -69,7 +69,7 @@ A web-based **Legal Document Editor** built using **Next.js (App Router)** that 
 *   Professional legal-document appearance
     
 
-🛠 Tech Stack
+ Tech Stack
 -------------
 
 *   **Framework:** Next.js (App Router)
@@ -86,7 +86,7 @@ A web-based **Legal Document Editor** built using **Next.js (App Router)** that 
     
     
 
-🚀 Getting Started (Local Setup)
+ Getting Started (Local Setup)
 --------------------------------
 
 ### 1️⃣ Clone the repository
@@ -102,7 +102,7 @@ npm run dev   `
 Open in browser:
  http://localhost:3000   `
 
-📦 Build for Production
+Build for Production
 -----------------------
 
 npm run build  npm start   `
@@ -111,7 +111,7 @@ npm run build  npm start   `
 
 Focus is on **correct formatting, usability, and reliability** for legal-style documents.
 
-👤 Author
+ Author
 ---------
 
 **Pravalika Batchu**GitHub: [https://github.com/Pravalika-Batchu](https://github.com/Pravalika-Batchu)
