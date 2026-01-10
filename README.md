@@ -1,53 +1,117 @@
-# Tiptap Document Editor with Real-Time Pagination
+📄 Legal Document Editor with Pagination
+========================================
 
-Production-ready prototype for OpenSphere's LegalBridge: Tiptap editor with dynamic page breaks matching US Letter print (8.5x11in, 1in margins). Visualizes USCIS doc layout like Google Docs/Word.
+A web-based **Legal Document Editor** built using **Next.js (App Router)** that supports real-time editing, formatting, pagination, preview, printing, and PDF export.The editor follows **US Letter (8.5 × 11 inches)** formatting standards commonly required for **legal and USCIS-style documents**.
 
+✨ Features
+----------
 
+### 📝 Editor
 
-## Setup
-1. Clone: `git clone <repo>`
-2. Install: `npm install`
-3. Dev: `npm run dev` (localhost:3000)
-4. Build: `npm run build`
-5. Deploy: Vercel (GitHub connect)
+*   Markdown-style editing
+    
+*   Supports:
+    
+    *   Headings (H1, H2, H3)
+        
+    *   **Bold**, _Italic_, **Underline**, Strikethrough
+        
+    *   Inline code formatting
+        
+    *   Bullet & numbered lists
+        
+    *   Text alignment (left, center, right)
+        
+*   Undo / Redo
+    
+*   Clear document option
+    
 
-## Features
-- **Visual Breaks (Req 1)**: Gray lines separate pages; updates on type/edit/paste/delete (debounced 300ms).
-- **Print Match (Req 2)**: CSS `@media print` + 1in margins; Ctrl+P yields exact output (tested Chrome).
-- **Formatting (Req 3)**: StarterKit: Headings (# H1), bold/italic (**bold**), bullets (- item). Breaks calc w/ mixed (bold lines ~40px vs para 35px).
-- **Edges (Req 4)**: Reflows edits; DOM measures varying heights (long paras orphan to new page; no split for MVP).
-- **Optional: Page Numbers**: "Page X" below breaks (screen footer, print @page)—tracks USCIS multi-page.
+### 📄 Pagination
 
-## Approach
-1. **Update Hook**: Debounce → Get JSON → Remove old `pageBreak`/`pageNumber` nodes (recursive filter, compact holes).
-2. **Measure**: Parse JSON to ProseMirror Node/Fragment → Serialize to hidden `<div>` (672px wide, Times 12pt) → Sum `offsetHeight` of top-level blocks until >872px.
-3. **Insert**: Rebuild JSON w/ `{ type: 'pageBreak' }` + `{ type: 'pageNumber', attrs: { page: X } }` at overflows → Set via `setContent({ emitUpdate: false })` (no loops).
-4. **Visual/Print**: Screen: Gray border w/ margins; Print: `page-break-before: always` (hides line).
+*   Real-time page calculation
+    
+*   Automatic page breaks
+    
+*   Displays **Page X of Y**
+    
+*   Toggle page-break visibility
+    
 
-Uses ProseMirror DOMSerializer for accuracy (mixed content paginates correctly, e.g., bullets + bold).
+### 👀 Preview
 
-## Trade-Offs/Limitations
-| Aspect | Trade-Off |
-|--------|------------|
-| Perf | DOM re-render per update: Fine for <10pg legal docs; lags 100+pg (cache heights next). |
-| Splitting | Long unsplittable blocks (e.g., 2pg para) full to next page (add hyphenation lib w/ time). |
-| Browser | Heights at 96dpi; ~2-5% variance print (test per browser). |
-| Nested | Top-level blocks only; tables need `@tiptap/table` extension. |
-| Initial | 500ms delay for first paginate (user sees typing first). |
+*   Side-by-side **Editor + Preview**
+    
+*   Preview matches printed/PDF layout
+    
+*   Scroll synchronization
+    
 
-No backend (client-only); assumes short sessions.
+### 🖨 Print & Export
 
-## Improvements w/ More Time
-- **Split Overflow**: Break long paras at sentences (regex + insert soft break).
-- **Enhancements**: Header/footer inputs, PDF export (html2pdf.js w/ print styles), tables (extension + span breaks).
-- **Perf/UX**: Virtual measure (estimate heights w/o DOM), zoom/print preview button, Y.js collab.
-- **Testing**: Jest for reflow edges; Lighthouse for perf.
+*   Print-ready (US Letter)
+    
+*   PDF export using jsPDF
+    
+*   Consistent margins & typography
+    
+*   Page numbers included in print & PDF
+    
 
-## Stack
-- Next.js 14 + Tailwind v4 (CSS-first, `@import "tailwindcss"`)
-- Tiptap v2 + StarterKit + Custom PageBreak/PageNumber (block/atom nodes)
-- ProseMirror for Fragment/serialize (height accuracy)
+### 🌗 UI / UX
 
-AI (Grok) assisted boilerplate/debug (e.g., TS guards, "unknown node type" fixed via flatMap/filter). I owned logic (DOM measure, reflow), tested edges (paste formatted list → correct heights). Explored LegalBridge demo (login: legalbridge-demo@legalbridge.ai / LegalBridgedemo1234#)—pagination fits Drafting for multi-page petitions.
+*   Light & Dark mode
+    
+*   Clean, distraction-free layout
+    
+*   Responsive design
+    
+*   Professional legal-document appearance
+    
 
-Questions? pravalikabatchu14@gmail.com
+🛠 Tech Stack
+-------------
+
+*   **Framework:** Next.js (App Router)
+    
+*   **Language:** TypeScript
+    
+*   **Styling:** Tailwind CSS
+    
+*   **Icons:** Lucide Icons
+    
+*   **PDF Export:** jsPDF
+    
+*   **State Management:** React Hooks
+    
+    
+
+🚀 Getting Started (Local Setup)
+--------------------------------
+
+### 1️⃣ Clone the repository
+git clone https://github.com/Pravalika-Batchu/doc_editor.git  
+cd doc_editor   `
+
+### 2️⃣ Install dependencies
+   npm install   `
+
+### 3️⃣ Run the development server
+npm run dev   `
+
+Open in browser:
+ http://localhost:3000   `
+
+📦 Build for Production
+-----------------------
+
+npm run build  npm start   `
+    
+    
+
+Focus is on **correct formatting, usability, and reliability** for legal-style documents.
+
+👤 Author
+---------
+
+**Pravalika Batchu**GitHub: [https://github.com/Pravalika-Batchu](https://github.com/Pravalika-Batchu)
